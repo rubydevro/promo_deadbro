@@ -1,0 +1,11 @@
+#!/bin/bash -e
+
+# Most hosting services tell the app which port to listen on via $PORT.
+# Thruster listens on that port and proxies to Puma on 3000.
+if [ -n "$PORT" ] && [ "$PORT" != "3000" ]; then
+  export HTTP_PORT="$PORT"
+  export TARGET_PORT=3000
+  export PORT=3000
+fi
+
+exec "${@}"

@@ -1,0 +1,124 @@
+<% db = PagesController::DEADBRO_URL %>
+<% link = ->(path, campaign) { "#{db}#{path}?utm_source=promo&utm_medium=referral&utm_campaign=#{campaign}" } %>
+
+<header class="nav">
+  <a class="brand" href="<%= link.("/", "nav_logo") %>">
+    <img src="/deadbro-mark.svg" alt="" width="26" height="34">
+    <span>DeadBro</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="<%= link.("/pricing", "nav_pricing") %>">Pricing</a>
+    <a class="btn btn-small" href="<%= link.("/register", "nav_cta") %>">Start free</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="badge"><span class="dot"></span>RUBY ON RAILS APM</div>
+    <h1>Find what’s <em>slowing down</em> your Rails app.</h1>
+    <p class="lead">
+      Trace slow requests, spot N+1 queries and investigate errors with the context you need to fix them.
+      Performance monitoring and error tracking in one dashboard.
+    </p>
+    <div class="ctas">
+      <a class="btn" href="<%= link.("/register", "hero_cta") %>">Start monitoring free</a>
+      <a class="btn btn-ghost" href="<%= link.("/", "hero_visit") %>">Visit deadbro.com →</a>
+    </div>
+    <p class="fine">No credit card required.</p>
+
+    <div class="trace" aria-label="Example request trace">
+      <div class="trace-bar">
+        <span class="d d-red"></span><span class="d d-amber"></span><span class="d d-green"></span>
+        <span class="trace-title">GET /orders · 1,284 ms</span>
+      </div>
+      <ul class="spans">
+        <li><span class="lbl">OrdersController#index</span><span class="bar" style="--w:100%;--c:var(--violet)"></span><span class="ms">1284</span></li>
+        <li><span class="lbl">SELECT orders</span><span class="bar" style="--o:2%;--w:6%;--c:var(--green)"></span><span class="ms">74</span></li>
+        <li class="hot"><span class="lbl">SELECT customers ×48 <b>N+1</b></span><span class="bar" style="--o:9%;--w:58%;--c:var(--red)"></span><span class="ms">742</span></li>
+        <li><span class="lbl">render orders/index</span><span class="bar" style="--o:68%;--w:30%;--c:var(--amber)"></span><span class="ms">391</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="tag">// what_you_get</div>
+    <h2>Answer the questions behind a slow Rails app.</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Which requests need attention?</h3>
+        <p>Response-time trends and individual traces show where your app spends its time.</p>
+        <span class="pill pill-violet">REQUEST PERFORMANCE</span>
+      </article>
+      <article class="card">
+        <h3>Are queries holding things up?</h3>
+        <p>Find slow SQL and repeated ActiveRecord calls, with N+1 patterns flagged for you.</p>
+        <span class="pill pill-amber">SQL &amp; N+1 DETECTION</span>
+      </article>
+      <article class="card">
+        <h3>What happened when it failed?</h3>
+        <p>Errors arrive with stack traces and request context, so debugging starts from evidence.</p>
+        <span class="pill pill-green">ERROR TRACKING</span>
+      </article>
+      <article class="card">
+        <h3>Did the last deploy change anything?</h3>
+        <p>See performance and errors alongside deploy history, plus uptime checks, logs and system metrics.</p>
+        <span class="pill pill-violet">DEPLOYS · UPTIME · LOGS</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="tag">// why_deadbro</div>
+    <h2>Built around Rails. Straightforward to run.</h2>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Open-source agent</h3>
+        <p>Read the code running inside your app: <a href="https://github.com/rubydevro/dead_bro">dead_bro on GitHub</a>.</p>
+      </article>
+      <article class="card">
+        <h3>EU-hosted data</h3>
+        <p>Dedicated infrastructure in Europe. <a href="<%= link.("/security", "why_security") %>">Security &amp; hosting</a>.</p>
+      </article>
+      <article class="card">
+        <h3>Simple pricing</h3>
+        <p>Plans by tracked requests, no per-host fees. <a href="<%= link.("/pricing", "why_pricing") %>">Compare plans</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <div class="tag">// getting_started</div>
+    <h2>Two minutes to your first trace.</h2>
+    <div class="terminal">
+      <div class="trace-bar">
+        <span class="d d-red"></span><span class="d d-amber"></span><span class="d d-green"></span>
+        <span class="trace-title">terminal</span>
+      </div>
+<pre><code><span class="c"># Gemfile</span>
+gem <span class="s">"dead_bro"</span>
+
+<span class="p">$</span> bundle install
+<span class="p">$</span> bin/rails generate dead_bro:install
+<span class="p">$</span> export DEAD_BRO_API_KEY=<span class="s">your_key</span>
+<span class="p">$</span> bin/rails server   <span class="c"># requests start showing up</span></code></pre>
+    </div>
+  </section>
+
+  <section class="final">
+    <img src="/deadbro-mark.svg" alt="" width="56" height="74">
+    <h2>Stop guessing. Start tracing.</h2>
+    <a class="btn" href="<%= link.("/register", "footer_cta") %>">Create a free account</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© <%= Date.current.year %> DeadBro</span>
+  <span>
+    <a href="<%= link.("/", "footer") %>">deadbro.com</a> ·
+    <a href="<%= link.("/features", "footer") %>">Features</a> ·
+    <a href="https://github.com/rubydevro/dead_bro">GitHub</a>
+  </span>
+</footer>

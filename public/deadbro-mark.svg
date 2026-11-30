@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="280 260 464 610" fill="none">
+  <!-- Vector interpretation of public/deadbro-big copy.png. -->
+  <path fill="#6054ff" fill-rule="evenodd" d="M512 275C397 275 303 362 303 472c0 68 37 128 94 162v43c0 17 8 26 24 26h17c16 0 24-9 24-25v-10c0-6 3-10 9-10s10 4 10 10v10c0 17 8 25 24 25h14c16 0 24-8 24-25v-10c0-6 3-10 9-10s10 4 10 10v10c0 17 8 25 24 25h17c17 0 25-9 25-26v-43c57-34 93-94 93-162 0-110-94-197-209-197ZM423 424c-34 0-60 24-60 57s26 58 60 58 60-25 60-58-26-57-60-57Zm178 0c-34 0-60 24-60 57s26 58 60 58 60-25 60-58-26-57-60-57Zm-100 113-25 35c-7 11-2 23 11 23h50c13 0 18-12 11-23l-25-35c-6-8-16-8-22 0Z" clip-rule="evenodd"/>
+  <path d="m470 753 84 84m0-84-84 84" stroke="#eee7d9" stroke-width="32" stroke-linecap="round"/>
+</svg>

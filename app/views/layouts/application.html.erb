@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <% title = content_for(:title) || "DeadBro – Rails performance monitoring & error tracking" %>
+    <% description = "DeadBro finds slow Rails requests, N+1 queries and errors, with an open-source agent and EU-hosted data. Start free." %>
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= description %>">
+    <meta name="theme-color" content="#0b0d16">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:site_name" content="DeadBro">
+    <meta property="og:image" content="<%= request.base_url %>/social-card-home.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="<%= request.base_url %>/social-card-home.png">
+
+    <link rel="canonical" href="<%= PagesController::DEADBRO_URL %>">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="icon" href="/deadbro-mark.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag :app %>
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>
